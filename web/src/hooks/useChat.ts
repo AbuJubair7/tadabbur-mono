@@ -18,10 +18,9 @@ export function useChatMutation() {
 }
 
 export function useStreamChat() {
-  const baseUrl = (process.env.NEXT_PUBLIC_SERVER_URL || "").replace(/\/$/, "");
   const [transport] = useState(() => {
     return new DefaultChatTransport({
-      api: `${baseUrl}/chat/stream`,
+      api: "/api/chat/stream",
     });
   });
   const { messages, setMessages, sendMessage, status, stop } = useChat({

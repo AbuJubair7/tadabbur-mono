@@ -3,7 +3,7 @@ interface ChatResponse {
 }
 
 export async function fetchAnswer(question: string): Promise<ChatResponse> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/chat`, {
+  const res = await fetch("/api/chat", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -19,7 +19,7 @@ export async function fetchAnswer(question: string): Promise<ChatResponse> {
 }
 
 export async function fetchAnswerStream(question: string): Promise<ReadableStream> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/chat/stream`, {
+  const res = await fetch("/api/chat/stream", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

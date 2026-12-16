@@ -16,14 +16,15 @@ export default function Chat() {
 
   const handleSubmit = async () => {
     if (isBusy) return;
-
+    setQuestion("");
     try {
       await sendMessage(
         { text: question },
         { body: { question, isBangla, includeHadith } },
       );
-      setQuestion("");
+      
     } catch (error) {
+      setQuestion(question);
       console.error("Error sending message:", error);
     }
   };

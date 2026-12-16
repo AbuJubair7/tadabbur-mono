@@ -48,11 +48,11 @@ app.post("/chat/stream", async (req, res) => {
       isBangla ? "Bangla" : "English",
       includeHadith,
     );
-
+    const forceInstruction = `\n\nNOTE: Answer Based on Quran ${includeHadith ? "and Hadith" : ""} only. Do not make up any information. Reply in ${isBangla ? "Bangla" : "English"}.`;
     const result = streamText({
       model: chatModel,
       instructions: systemPrompt,
-      prompt: question,
+      prompt: question + forceInstruction,
     });
     await pipeUIMessageStreamToResponse({
       response: res,
