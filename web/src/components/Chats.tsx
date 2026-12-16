@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export default function Chats(props: { assistantMessage: string }) {
   const { assistantMessage } = props;
@@ -24,7 +25,9 @@ export default function Chats(props: { assistantMessage: string }) {
         [&_td]:border [&_td]:border-[#b4893e]/35 [&_td]:p-2
                         "
     >
-      <ReactMarkdown>{assistantMessage}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        {assistantMessage}
+      </ReactMarkdown>
     </article>
   );
 }

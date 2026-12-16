@@ -2,7 +2,6 @@ export default function WelcomeState(props: { isBusy: boolean }) {
   const { isBusy } = props;
 
   return (
-    /* Welcome / Thinking State */
     <div className="flex flex-1 flex-col items-center justify-center px-3 py-8 text-center">
       <div className="mb-4 text-[#9e7738]" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" className="h-10 w-10">

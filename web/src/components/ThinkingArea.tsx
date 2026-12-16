@@ -5,7 +5,7 @@ export function ThinkingArea(props: {
   const { assistantReasoning, isDone } = props;
 
   return (
-    <details className="group mb-5 w-full min-w-0">
+    <details className="group m-1 w-full min-w-0">
       <summary className="flex w-fit cursor-pointer select-none list-none items-center gap-2 rounded-md py-1 text-sm text-[#7c5b36] transition-colors hover:text-[#3d2314] [&::-webkit-details-marker]:hidden">
         <span className="font-medium">{isDone ? "Thought" : "Thinking"}</span>
 

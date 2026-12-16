@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-
-/* Web Speech API Types */
+import { Button } from "@/components/ui/button";
 
 type SpeechRecognitionResult = {
   readonly isFinal: boolean;
@@ -40,8 +39,6 @@ type SpeechRecognitionWindow = Window & {
   webkitSpeechRecognition?: SpeechRecognitionConstructor;
 };
 
-/* Browser Support Detection */
-
 const subscribeSpeechSupport = (_callback: () => void) => {
   return () => {};
 };
@@ -57,8 +54,6 @@ const getSpeechSupport = (): boolean => {
 };
 
 const getServerSpeechSupport = (): boolean => false;
-
-/* Component Props */
 
 interface SpeechRecognitionButtonProps {
   question: string;
@@ -88,8 +83,6 @@ export function SpeechRecognitionButton({
   const finalTranscriptRef = useRef("");
   const lastSyncedQuestionRef = useRef(question);
 
-  /* Update transcription */
-
   const syncQuestion = (interim = "") => {
     const combined = [
       baseTextRef.current.trim(),
@@ -103,8 +96,6 @@ export function SpeechRecognitionButton({
     setQuestion(combined);
   };
 
-  /* Keep manually edited input synchronized */
-
   useEffect(() => {
     if (lastSyncedQuestionRef.current !== question) {
       baseTextRef.current = question;
@@ -112,8 +103,6 @@ export function SpeechRecognitionButton({
       lastSyncedQuestionRef.current = question;
     }
   }, [question]);
-
-  /* Initialize Speech Recognition */
 
   useEffect(() => {
     const speechWindow = window as SpeechRecognitionWindow;
@@ -188,14 +177,11 @@ export function SpeechRecognitionButton({
       try {
         recognition.stop();
       } catch {
-        // Recognition may already be stopped.
       }
 
       recognitionRef.current = null;
     };
   }, [setIsListening, setQuestion]);
-
-  /* Stop when parent changes isListening to false */
 
   useEffect(() => {
     if (isListening) return;
@@ -205,11 +191,8 @@ export function SpeechRecognitionButton({
     try {
       recognitionRef.current?.stop();
     } catch {
-      // Recognition may already be stopped.
     }
   }, [isListening]);
-
-  /* Toggle Microphone */
 
   const toggleMic = () => {
     const recognition = recognitionRef.current;
@@ -222,7 +205,6 @@ export function SpeechRecognitionButton({
       try {
         recognition.stop();
       } catch {
-        // Recognition may already be stopped.
       }
 
       setIsListening(false);
@@ -246,13 +228,15 @@ export function SpeechRecognitionButton({
   if (!isSupported) return null;
 
   return (
-    <button
+    <Button
       type="button"
       onClick={toggleMic}
       disabled={isBusy}
       aria-label={isListening ? "Stop voice input" : "Start voice input"}
       aria-pressed={isListening}
       title={isListening ? "Stop listening" : "Start voice input"}
+      variant="ghost"
+      size="icon"
       className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
         isListening
           ? "bg-red-100 text-red-700 hover:bg-red-200"
@@ -260,8 +244,6 @@ export function SpeechRecognitionButton({
       }`}
     >
       {isListening ? (
-        /* Stop Icon */
-
         <svg
           className="h-4 w-4"
           viewBox="0 0 24 24"
@@ -271,8 +253,6 @@ export function SpeechRecognitionButton({
           <rect x="6" y="6" width="12" height="12" rx="1.5" />
         </svg>
       ) : (
-        /* Microphone Icon */
-
         <svg
           className="h-4 w-4"
           viewBox="0 0 24 24"
@@ -288,6 +268,6 @@ export function SpeechRecognitionButton({
           <line x1="12" x2="12" y1="19" y2="22" />
         </svg>
       )}
-    </button>
+    </Button>
   );
 }
